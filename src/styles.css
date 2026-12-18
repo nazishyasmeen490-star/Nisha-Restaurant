@@ -375,10 +375,170 @@
   }
 }
 
+/* ── Menu book: draggable page-curl corner ─────────────────────
+   A folded corner sits on the outer edge of each page. Dragging it
+   peels the page back (clip-path) and reveals the next page beneath,
+   with the folded flap drawn on top. */
+.curl-handle {
+  position: absolute;
+  bottom: 0;
+  z-index: 12;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms ease;
+}
+
+.curl-handle--next {
+  right: 0;
+  --peek-x: -2px;
+  transform-origin: 100% 100%;
+  filter: drop-shadow(-2px -2px 3px color-mix(in oklab, var(--color-ink) 24%, transparent));
+}
+
+.curl-handle--prev {
+  left: 0;
+  --peek-x: 2px;
+  transform-origin: 0 100%;
+  filter: drop-shadow(2px -2px 3px color-mix(in oklab, var(--color-ink) 24%, transparent));
+}
+
+.curl-handle:hover {
+  transform: scale(1.1);
+}
+
+.curl-handle:active {
+  cursor: grabbing;
+  transform: scale(0.96);
+}
+
+.curl-handle:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.curl-handle__fold {
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: curl-peek 4.5s ease-in-out infinite;
+}
+
+/* The fold line sits at the 50% mark of the box diagonal, so the crease
+   shadow has to land there rather than at the far corner. */
+.curl-handle--next .curl-handle__fold {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    315deg,
+    color-mix(in oklab, var(--color-saffron) 10%, var(--color-card)) 0%,
+    var(--color-card) 28%,
+    color-mix(in oklab, var(--color-ink) 26%, var(--color-card)) 50%
+  );
+}
+
+.curl-handle--prev .curl-handle__fold {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    45deg,
+    color-mix(in oklab, var(--color-saffron) 10%, var(--color-card)) 0%,
+    var(--color-card) 28%,
+    color-mix(in oklab, var(--color-ink) 26%, var(--color-card)) 50%
+  );
+}
+
+@keyframes curl-peek {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--peek-x, -2px), -2px);
+  }
+}
+
+/* Soft shadow the lifted corner throws onto the page it reveals. */
+.curl-underlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.curl-underlay--next {
+  background: linear-gradient(
+    315deg,
+    transparent 0%,
+    color-mix(in oklab, var(--color-ink) 20%, transparent) 100%
+  );
+}
+
+.curl-underlay--prev {
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    color-mix(in oklab, var(--color-ink) 20%, transparent) 100%
+  );
+}
+
+/* The folded-over flap: back of the page, creased along the fold line. */
+.curl-flap {
+  position: absolute;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.curl-flap--next {
+  right: 0;
+  filter: drop-shadow(3px 3px 7px color-mix(in oklab, var(--color-ink) 30%, transparent));
+}
+
+.curl-flap--prev {
+  left: 0;
+  filter: drop-shadow(-3px 3px 7px color-mix(in oklab, var(--color-ink) 30%, transparent));
+}
+
+.curl-flap__paper {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.curl-flap--next .curl-flap__paper {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-saffron) 12%, var(--color-card)) 0%,
+    var(--color-card) 20%,
+    color-mix(in oklab, var(--color-card) 88%, var(--color-ink)) 44%,
+    color-mix(in oklab, var(--color-ink) 24%, var(--color-card)) 50%
+  );
+}
+
+.curl-flap--prev .curl-flap__paper {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  background: linear-gradient(
+    225deg,
+    color-mix(in oklab, var(--color-saffron) 12%, var(--color-card)) 0%,
+    var(--color-card) 20%,
+    color-mix(in oklab, var(--color-card) 88%, var(--color-ink)) 44%,
+    color-mix(in oklab, var(--color-ink) 24%, var(--color-card)) 50%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-leaf--next,
   .book-leaf--prev,
   .book-face-shade {
     animation-duration: 1ms;
+  }
+
+  .curl-handle__fold {
+    animation: none;
   }
 }

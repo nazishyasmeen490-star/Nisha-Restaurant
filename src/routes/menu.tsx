@@ -65,7 +65,7 @@ function MenuPage() {
             <BookOpen className="size-4" /> Turn the pages
           </p>
           <p className="text-xs text-muted-foreground">
-            One spread per course · swipe, tap the arrows or use ← →
+            One spread per course · drag a page corner, swipe, or use ← →
           </p>
         </div>
 
