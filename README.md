@@ -1,6 +1,8 @@
 # Nisha Restaurant
 
-Website for **Nisha Restaurant** — a family kitchen on Peshawar Road, Rawalpindi serving Punjabi tarka, coal-grilled kababs, karahi cooked to order, nihari and fresh tandoor breads.
+### ▶ Live website: **https://nisha-table.vibepreview.app**
+
+A family kitchen on Peshawar Road, Rawalpindi serving Punjabi tarka, coal-grilled kababs, karahi cooked to order, nihari and fresh tandoor breads.
 
 ## Pages
 
