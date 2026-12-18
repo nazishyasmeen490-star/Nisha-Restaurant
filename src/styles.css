@@ -1,0 +1,384 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Nisha Restaurant — warm & rustic design system.
+ * Palette: cream paper, deep brown ink, terracotta clay, saffron gold.
+ * All colors use oklch. Components must use these tokens, never raw colors.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand extras */
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-clay: var(--clay);
+  --color-saffron: var(--saffron);
+  --color-saffron-deep: var(--saffron-deep);
+  --color-leaf: var(--leaf);
+  --color-ember: var(--ember);
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --cream: oklch(0.972 0.017 84);
+  --ink: oklch(0.245 0.043 44);
+  --clay: oklch(0.545 0.128 38);
+  --saffron: oklch(0.815 0.135 78);
+  --saffron-deep: oklch(0.685 0.145 66);
+  --leaf: oklch(0.505 0.09 145);
+  --ember: oklch(0.455 0.115 32);
+
+  /* Sunset sky palette — home page scroll effect */
+  --sky-day-top: oklch(0.855 0.062 231);
+  --sky-day-bottom: oklch(0.965 0.032 88);
+  --sky-golden-top: oklch(0.9 0.085 84);
+  --sky-golden-bottom: oklch(0.845 0.135 66);
+  --sky-sunset-top: oklch(0.795 0.095 22);
+  --sky-sunset-bottom: oklch(0.745 0.15 48);
+  --sky-dusk-top: oklch(0.305 0.055 12);
+  --sky-dusk-bottom: oklch(0.26 0.048 40);
+  --sky-star: oklch(0.97 0.02 90);
+  --sun-core: oklch(0.975 0.115 94);
+  --sun-mid: oklch(0.865 0.155 76);
+
+  --background: oklch(0.972 0.017 84);
+  --foreground: oklch(0.245 0.043 44);
+  --card: oklch(0.988 0.011 84);
+  --card-foreground: oklch(0.245 0.043 44);
+  --popover: oklch(0.988 0.011 84);
+  --popover-foreground: oklch(0.245 0.043 44);
+  --primary: oklch(0.545 0.128 38);
+  --primary-foreground: oklch(0.975 0.015 85);
+  --secondary: oklch(0.335 0.052 45);
+  --secondary-foreground: oklch(0.972 0.017 84);
+  --muted: oklch(0.932 0.022 82);
+  --muted-foreground: oklch(0.475 0.038 50);
+  --accent: oklch(0.815 0.135 78);
+  --accent-foreground: oklch(0.28 0.05 45);
+  --destructive: oklch(0.525 0.185 27);
+  --destructive-foreground: oklch(0.975 0.015 85);
+  --border: oklch(0.878 0.028 76);
+  --input: oklch(0.878 0.028 76);
+  --ring: oklch(0.7 0.12 70);
+  --chart-1: oklch(0.545 0.128 38);
+  --chart-2: oklch(0.685 0.145 66);
+  --chart-3: oklch(0.505 0.09 145);
+  --chart-4: oklch(0.455 0.115 32);
+  --chart-5: oklch(0.335 0.052 45);
+  --sidebar: oklch(0.955 0.02 84);
+  --sidebar-foreground: oklch(0.245 0.043 44);
+  --sidebar-primary: oklch(0.545 0.128 38);
+  --sidebar-primary-foreground: oklch(0.975 0.015 85);
+  --sidebar-accent: oklch(0.932 0.022 82);
+  --sidebar-accent-foreground: oklch(0.245 0.043 44);
+  --sidebar-border: oklch(0.878 0.028 76);
+  --sidebar-ring: oklch(0.7 0.12 70);
+}
+
+.dark {
+  --background: oklch(0.215 0.03 45);
+  --foreground: oklch(0.955 0.018 84);
+  --card: oklch(0.268 0.035 44);
+  --card-foreground: oklch(0.955 0.018 84);
+  --popover: oklch(0.268 0.035 44);
+  --popover-foreground: oklch(0.955 0.018 84);
+  --primary: oklch(0.7 0.13 45);
+  --primary-foreground: oklch(0.215 0.03 45);
+  --secondary: oklch(0.32 0.04 45);
+  --secondary-foreground: oklch(0.955 0.018 84);
+  --muted: oklch(0.32 0.04 45);
+  --muted-foreground: oklch(0.78 0.03 80);
+  --accent: oklch(0.815 0.135 78);
+  --accent-foreground: oklch(0.215 0.03 45);
+  --destructive: oklch(0.66 0.17 27);
+  --destructive-foreground: oklch(0.975 0.015 85);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.7 0.12 70);
+  --sidebar: oklch(0.268 0.035 44);
+  --sidebar-foreground: oklch(0.955 0.018 84);
+  --sidebar-primary: oklch(0.7 0.13 45);
+  --sidebar-primary-foreground: oklch(0.215 0.03 45);
+  --sidebar-accent: oklch(0.32 0.04 45);
+  --sidebar-accent-foreground: oklch(0.955 0.018 84);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.7 0.12 70);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-saffron);
+    color: var(--color-ink);
+  }
+}
+
+/* Subtle woven / plaster textures built from tokens (no raw colors). */
+@utility texture-lines {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-foreground) 6%, transparent) 0 1px,
+    transparent 1px 11px
+  );
+}
+
+@utility texture-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-foreground) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+@utility arch-top {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+@utility rule-saffron {
+  background-image: linear-gradient(90deg, transparent, var(--color-saffron-deep), transparent);
+  height: 1px;
+}
+
+/* Wood grain for the menu book frame. */
+@utility texture-wood {
+  background-image: repeating-linear-gradient(
+    92deg,
+    color-mix(in oklab, var(--color-cream) 9%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* ── Sunset sky (home page scroll effect) ─────────────────────
+   Layer opacities and the sun position are written to CSS custom
+   properties from a rAF scroll listener, so no React re-render. */
+.sunset-sky {
+  --sky-day: 1;
+  --sky-golden: 0;
+  --sky-sunset: 0;
+  --sky-dusk: 0;
+  --sun-y: 72%;
+  --sun-scale: 1;
+}
+
+.sunset-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sunset-layer--day {
+  background: linear-gradient(180deg, var(--sky-day-top), var(--sky-day-bottom));
+  opacity: var(--sky-day);
+}
+
+.sunset-layer--golden {
+  background: linear-gradient(180deg, var(--sky-golden-top), var(--sky-golden-bottom));
+  opacity: var(--sky-golden);
+}
+
+.sunset-layer--sunset {
+  background: linear-gradient(180deg, var(--sky-sunset-top), var(--sky-sunset-bottom));
+  opacity: var(--sky-sunset);
+}
+
+.sunset-layer--dusk {
+  background: linear-gradient(180deg, var(--sky-dusk-top), var(--sky-dusk-bottom));
+  opacity: var(--sky-dusk);
+}
+
+.sunset-stars {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--sky-dusk) * 0.85);
+  background-image:
+    radial-gradient(circle, var(--sky-star) 1px, transparent 1.6px),
+    radial-gradient(circle, var(--sky-star) 1px, transparent 1.6px);
+  background-size:
+    140px 140px,
+    92px 92px;
+  background-position:
+    0 0,
+    46px 62px;
+}
+
+.sunset-sun {
+  position: absolute;
+  left: 36%;
+  bottom: var(--sun-y);
+  width: 18vmin;
+  height: 18vmin;
+  border-radius: 999px;
+  transform: translate(-50%, 50%) scale(var(--sun-scale));
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--sun-core) 0%,
+    var(--sun-mid) 26%,
+    transparent 58%
+  );
+  box-shadow: 0 0 10vmin 2vmin color-mix(in oklab, var(--sun-mid) 32%, transparent);
+}
+
+.sunset-haze {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 55%;
+  background: radial-gradient(
+    120% 100% at 50% 100%,
+    color-mix(in oklab, var(--color-saffron) 62%, transparent) 0%,
+    transparent 68%
+  );
+  opacity: calc(var(--sky-golden) * 0.55 + var(--sky-sunset) * 0.85);
+}
+
+/* ── Menu book: 3D page flip ────────────────────────────────── */
+.book-scene {
+  perspective: 2400px;
+  perspective-origin: 50% 50%;
+}
+
+.book-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-leaf--next {
+  animation: book-flip-next 820ms cubic-bezier(0.42, 0.02, 0.24, 1) forwards;
+}
+
+.book-leaf--prev {
+  animation: book-flip-prev 820ms cubic-bezier(0.42, 0.02, 0.24, 1) forwards;
+}
+
+.book-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.book-face--back {
+  transform: rotateY(180deg);
+}
+
+.book-face-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-ink);
+  opacity: 0;
+  animation: book-shade 820ms ease-in-out forwards;
+}
+
+@keyframes book-flip-next {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes book-flip-prev {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes book-shade {
+  0% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf--next,
+  .book-leaf--prev,
+  .book-face-shade {
+    animation-duration: 1ms;
+  }
+}
